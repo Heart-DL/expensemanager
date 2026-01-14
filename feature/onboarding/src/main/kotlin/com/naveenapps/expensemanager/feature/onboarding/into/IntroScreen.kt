@@ -1,0 +1,111 @@
+package com.naveenapps.expensemanager.feature.onboarding.into
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.rememberLottieComposition
+import com.naveenapps.expensemanager.core.designsystem.AppPreviewsLightAndDarkMode
+import com.naveenapps.expensemanager.core.designsystem.ui.components.PrimaryButton
+import com.naveenapps.expensemanager.core.designsystem.ui.theme.ExpenseManagerTheme
+import com.naveenapps.expensemanager.core.repository.ShareRepository
+import com.naveenapps.expensemanager.feature.onboarding.R
+import org.koin.compose.viewmodel.koinViewModel
+
+@Composable
+fun IntroScreen(
+    shareRepository: ShareRepository?,
+    viewModel: IntroViewModel = koinViewModel()
+) {
+    ScaffoldContent(viewModel::navigate, shareRepository)
+}
+
+@Composable
+private fun ScaffoldContent(
+    navigate: () -> Unit,
+    shareRepository: ShareRepository?
+) {
+    Scaffold {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(it)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                ) {
+
+                    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(R.raw.expense_1))
+
+                    LottieAnimation(
+                        composition = composition,
+                        reverseOnRepeat = true,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .align(Alignment.Center)
+                    )
+                }
+                Text(
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .fillMaxWidth(),
+                    text = stringResource(id = R.string.welcome_message_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    modifier = Modifier
+                        .padding(start = 16.dp, top = 8.dp, end = 16.dp)
+                        .fillMaxWidth(),
+                    text = stringResource(id = R.string.welcome_message_description),
+                    style = MaterialTheme.typography.bodyLarge,
+                    textAlign = TextAlign.Center
+                )
+            }
+
+            PrimaryButton(
+                modifier = Modifier
+                    .padding(16.dp)
+                    .fillMaxWidth(),
+                onClick = {
+                    navigate.invoke()
+                },
+            ) {
+                Text(text = stringResource(id = R.string.get_started).uppercase())
+            }
+        }
+    }
+}
+
+
+@AppPreviewsLightAndDarkMode
+@Composable
+fun IntroScreenPreview() {
+    ExpenseManagerTheme {
+        ScaffoldContent({}, null)
+    }
+}
